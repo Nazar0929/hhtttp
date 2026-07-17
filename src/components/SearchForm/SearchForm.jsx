@@ -1,4 +1,5 @@
 import { Component } from "react";
+import style from "./SearchFrom.module.css";
 
 class SearchForm extends Component {
 
@@ -22,10 +23,18 @@ class SearchForm extends Component {
         const {quary} = this.state
         
         return(
-           <form onSubmit={this.handleSubmit}>
-            <input type="text" onChange={this.handleChange} value={quary} placeholder="Що шукаємо"/>
-            <button type="submit">Search</button>
-           </form> 
+ <form className={style.header} onSubmit={this.handleSubmit}>
+  <div className={style.form}>
+    <input
+      className={style.input}
+      type="text"
+      value={quary}
+      onChange={this.handleChange}
+      placeholder="Search images and photos"
+    />
+    <button className={style.button}>Search</button>
+  </div>
+</form>
         )
     }
 }
